@@ -1,0 +1,591 @@
+{% extends 'AppMahasiswa/base.html' %}
+
+{% block content %}
+<div class="container-fluid">
+    <!-- Page Title -->
+    <div class="mb-4">
+        <h2 class="fw-bold text-dark">Dashboard Overview</h2>
+        <p class="text-muted">Selamat datang di Sistem Informasi Akademik</p>
+    </div>
+
+    <!-- Statistics Cards Row -->
+    <div class="row g-3 mb-4">
+        <!-- Total Dosen Card -->
+        <div class="col-lg-3 col-md-6">
+            <div class="metric-card">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div>
+                        <p class="metric-label">Total Dosen</p>
+                        <h3 class="metric-value">{{ total_dosen }}</h3>
+                        <p class="metric-subtitle">Dosen Terdaftar</p>
+                    </div>
+                    <div class="metric-icon bg-primary">
+                        <i class="bi bi-person-video3"></i>
+                    </div>
+                </div>
+                <div class="metric-chart">
+                    <div class="mini-bars">
+                        <span style="height: 40%"></span>
+                        <span style="height: 65%"></span>
+                        <span style="height: 45%"></span>
+                        <span style="height: 80%"></span>
+                        <span style="height: 60%"></span>
+                        <span style="height: 75%"></span>
+                        <span style="height: 50%"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Matakuliah Card -->
+        <div class="col-lg-3 col-md-6">
+            <div class="metric-card">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div>
+                        <p class="metric-label">Total Matakuliah</p>
+                        <h3 class="metric-value">{{ total_matakuliah }}</h3>
+                        <p class="metric-subtitle">Mata Kuliah Aktif</p>
+                    </div>
+                    <div class="metric-icon bg-success">
+                        <i class="bi bi-book-fill"></i>
+                    </div>
+                </div>
+                <div class="metric-chart">
+                    <div class="mini-bars">
+                        <span style="height: 50%"></span>
+                        <span style="height: 70%"></span>
+                        <span style="height: 55%"></span>
+                        <span style="height: 85%"></span>
+                        <span style="height: 65%"></span>
+                        <span style="height: 80%"></span>
+                        <span style="height: 60%"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Mahasiswa Card -->
+        <div class="col-lg-3 col-md-6">
+            <div class="metric-card">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div>
+                        <p class="metric-label">Total Mahasiswa</p>
+                        <h3 class="metric-value">{{ total_mahasiswa }}</h3>
+                        <p class="metric-subtitle">Mahasiswa Aktif</p>
+                    </div>
+                    <div class="metric-icon bg-warning">
+                        <i class="bi bi-people-fill"></i>
+                    </div>
+                </div>
+                <div class="metric-chart">
+                    <div class="mini-bars">
+                        <span style="height: 45%"></span>
+                        <span style="height: 60%"></span>
+                        <span style="height: 50%"></span>
+                        <span style="height: 75%"></span>
+                        <span style="height: 55%"></span>
+                        <span style="height: 70%"></span>
+                        <span style="height: 65%"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Semester Card -->
+        <div class="col-lg-3 col-md-6">
+            <div class="metric-card">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div>
+                        <p class="metric-label">Semester Aktif</p>
+                        <h3 class="metric-value">{{ total_semester }}</h3>
+                        <p class="metric-subtitle">Tahun Akademik</p>
+                    </div>
+                    <div class="metric-icon bg-info">
+                        <i class="bi bi-calendar3"></i>
+                    </div>
+                </div>
+                <div class="metric-chart">
+                    <div class="mini-bars">
+                        <span style="height: 55%"></span>
+                        <span style="height: 75%"></span>
+                        <span style="height: 60%"></span>
+                        <span style="height: 90%"></span>
+                        <span style="height: 70%"></span>
+                        <span style="height: 85%"></span>
+                        <span style="height: 75%"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Two Column Layout -->
+    <div class="row g-3">
+        <!-- Left Column - Recent Activity -->
+        <div class="col-lg-8">
+            <!-- Recent Dosen -->
+            <div class="activity-card mb-3">
+                <div class="activity-header">
+                    <h5 class="activity-title">
+                        <i class="bi bi-person-video3 me-2"></i>Dosen Terbaru
+                    </h5>
+                    <a href="{% url 'daftar_dosen' %}" class="btn btn-sm btn-outline-primary">
+                        Lihat Semua
+                    </a>
+                </div>
+                <div class="table-responsive">
+                    <table class="activity-table">
+                        <thead>
+                            <tr>
+                                <th>Nama</th>
+                                <th>NIDN</th>
+                                <th>Email</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for dosen in recent_dosen %}
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <div class="avatar-sm me-2">
+                                            {{ dosen.nama|slice:":1"|upper }}
+                                        </div>
+                                        <a href="{% url 'detail_dosen' dosen.pk %}"
+                                            class="text-decoration-none fw-medium">
+                                            {{ dosen.nama }}
+                                        </a>
+                                    </div>
+                                </td>
+                                <td><span class="badge-custom badge-primary">{{ dosen.nidn }}</span></td>
+                                <td><small class="text-muted">{{ dosen.email }}</small></td>
+                                <td><span class="status-badge status-active">Aktif</span></td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="4" class="text-center text-muted py-4">
+                                    Belum ada data dosen
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Recent Matakuliah -->
+            <div class="activity-card">
+                <div class="activity-header">
+                    <h5 class="activity-title">
+                        <i class="bi bi-book-fill me-2"></i>Matakuliah Terbaru
+                    </h5>
+                    <a href="{% url 'daftar_matakuliah' %}" class="btn btn-sm btn-outline-success">
+                        Lihat Semua
+                    </a>
+                </div>
+                <div class="table-responsive">
+                    <table class="activity-table">
+                        <thead>
+                            <tr>
+                                <th>Nama MK</th>
+                                <th>Kode</th>
+                                <th>SKS</th>
+                                <th>Semester</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for mk in recent_matakuliah %}
+                            <tr>
+                                <td>
+                                    <a href="{% url 'detail_matakuliah' mk.pk %}"
+                                        class="text-decoration-none fw-medium">
+                                        <i class="bi bi-journal-text me-2 text-success"></i>
+                                        {{ mk.nama_mk }}
+                                    </a>
+                                </td>
+                                <td><span class="badge-custom badge-success">{{ mk.kode_mk }}</span></td>
+                                <td><span class="badge-custom badge-warning">{{ mk.sks }} SKS</span></td>
+                                <td><span class="badge-custom badge-info">Sem {{ mk.semester }}</span></td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="4" class="text-center text-muted py-4">
+                                    Belum ada data matakuliah
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column - Quick Actions & Stats -->
+        <div class="col-lg-4">
+            <!-- Quick Actions -->
+            <div class="quick-actions-card mb-3">
+                <h5 class="quick-actions-title">Quick Actions</h5>
+                <div class="d-grid gap-2">
+                    <a href="{% url 'tambah_dosen' %}" class="action-btn btn-primary">
+                        <i class="bi bi-person-plus-fill me-2"></i>
+                        Tambah Dosen
+                    </a>
+                    <a href="{% url 'tambah_matakuliah' %}" class="action-btn btn-success">
+                        <i class="bi bi-journal-plus me-2"></i>
+                        Tambah Matakuliah
+                    </a>
+                    <a href="{% url 'mahasiswa:tambah_mahasiswa' %}" class="action-btn btn-warning">
+                        <i class="bi bi-person-plus-fill me-2"></i>
+                        Tambah Mahasiswa
+                    </a>
+                    <a href="/admin/" class="action-btn btn-dark">
+                        <i class="bi bi-gear-fill me-2"></i>
+                        Admin Panel
+                    </a>
+                </div>
+            </div>
+
+            <!-- System Stats -->
+            <div class="stats-card">
+                <h5 class="stats-title">System Statistics</h5>
+                <div class="stat-item">
+                    <div class="stat-icon bg-primary-light">
+                        <i class="bi bi-clipboard-data text-primary"></i>
+                    </div>
+                    <div class="stat-content">
+                        <p class="stat-label">Total Data</p>
+                        <p class="stat-number">{{ total_dosen|add:total_matakuliah|add:total_mahasiswa }}</p>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon bg-success-light">
+                        <i class="bi bi-graph-up-arrow text-success"></i>
+                    </div>
+                    <div class="stat-content">
+                        <p class="stat-label">Data Aktif</p>
+                        <p class="stat-number">100%</p>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon bg-warning-light">
+                        <i class="bi bi-clock-history text-warning"></i>
+                    </div>
+                    <div class="stat-content">
+                        <p class="stat-label">Last Update</p>
+                        <p class="stat-number">Today</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Metric Cards */
+    .metric-card {
+        background: #fff;
+        border-radius: 16px;
+        padding: 20px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s;
+        height: 100%;
+    }
+
+    .metric-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+    }
+
+    .metric-label {
+        color: #999;
+        font-size: 0.85rem;
+        font-weight: 500;
+        margin-bottom: 8px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .metric-value {
+        font-size: 2.2rem;
+        font-weight: 700;
+        color: #333;
+        margin-bottom: 4px;
+        line-height: 1;
+    }
+
+    .metric-subtitle {
+        color: #666;
+        font-size: 0.8rem;
+        margin: 0;
+    }
+
+    .metric-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        color: #fff;
+    }
+
+    .metric-icon.bg-primary {
+        background: linear-gradient(135deg, #4ec9b0 0%, #3ba896 100%);
+    }
+
+    .metric-icon.bg-success {
+        background: linear-gradient(135deg, #52c41a 0%, #389e0d 100%);
+    }
+
+    .metric-icon.bg-warning {
+        background: linear-gradient(135deg, #faad14 0%, #d48806 100%);
+    }
+
+    .metric-icon.bg-info {
+        background: linear-gradient(135deg, #1890ff 0%, #096dd9 100%);
+    }
+
+    /* Mini Charts */
+    .metric-chart {
+        margin-top: 15px;
+    }
+
+    .mini-bars {
+        display: flex;
+        align-items: flex-end;
+        gap: 4px;
+        height: 40px;
+    }
+
+    .mini-bars span {
+        flex: 1;
+        background: linear-gradient(180deg, #4ec9b0 0%, #3ba896 100%);
+        border-radius: 2px;
+        opacity: 0.3;
+        transition: all 0.3s;
+    }
+
+    .mini-bars span:hover {
+        opacity: 1;
+    }
+
+    /* Activity Cards */
+    .activity-card {
+        background: #fff;
+        border-radius: 16px;
+        padding: 24px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .activity-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+    .activity-title {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #333;
+        margin: 0;
+    }
+
+    .activity-table {
+        width: 100%;
+        font-size: 0.9rem;
+    }
+
+    .activity-table thead th {
+        background: #f8f9fa;
+        color: #666;
+        font-weight: 600;
+        padding: 12px;
+        border: none;
+        font-size: 0.85rem;
+    }
+
+    .activity-table tbody td {
+        padding: 12px;
+        border-bottom: 1px solid #f0f0f0;
+        vertical-align: middle;
+    }
+
+    .activity-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .activity-table tbody tr:hover {
+        background: #f8f9fa;
+    }
+
+    .avatar-sm {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        font-size: 0.85rem;
+    }
+
+    .badge-custom {
+        padding: 4px 10px;
+        border-radius: 6px;
+        font-size: 0.8rem;
+        font-weight: 500;
+    }
+
+    .badge-primary {
+        background: #e6f7ff;
+        color: #1890ff;
+    }
+
+    .badge-success {
+        background: #f6ffed;
+        color: #52c41a;
+    }
+
+    .badge-warning {
+        background: #fffbe6;
+        color: #faad14;
+    }
+
+    .badge-info {
+        background: #e6f7ff;
+        color: #1890ff;
+    }
+
+    .status-badge {
+        padding: 4px 12px;
+        border-radius: 12px;
+        font-size: 0.75rem;
+        font-weight: 500;
+    }
+
+    .status-active {
+        background: #f6ffed;
+        color: #52c41a;
+    }
+
+    /* Quick Actions Card */
+    .quick-actions-card {
+        background: #fff;
+        border-radius: 16px;
+        padding: 24px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .quick-actions-title {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 16px;
+    }
+
+    .action-btn {
+        padding: 12px;
+        border-radius: 12px;
+        border: none;
+        color: #fff;
+        font-weight: 500;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s;
+    }
+
+    .action-btn.btn-primary {
+        background: linear-gradient(135deg, #4ec9b0 0%, #3ba896 100%);
+    }
+
+    .action-btn.btn-success {
+        background: linear-gradient(135deg, #52c41a 0%, #389e0d 100%);
+    }
+
+    .action-btn.btn-warning {
+        background: linear-gradient(135deg, #faad14 0%, #d48806 100%);
+    }
+
+    .action-btn.btn-dark {
+        background: linear-gradient(135deg, #434343 0%, #262626 100%);
+    }
+
+    .action-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        color: #fff;
+    }
+
+    /* Stats Card */
+    .stats-card {
+        background: #fff;
+        border-radius: 16px;
+        padding: 24px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .stats-title {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 16px;
+    }
+
+    .stat-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 0;
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+    .stat-item:last-child {
+        border-bottom: none;
+    }
+
+    .stat-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+    }
+
+    .bg-primary-light {
+        background: #e6f7ff;
+    }
+
+    .bg-success-light {
+        background: #f6ffed;
+    }
+
+    .bg-warning-light {
+        background: #fffbe6;
+    }
+
+    .stat-content {
+        flex: 1;
+    }
+
+    .stat-label {
+        font-size: 0.85rem;
+        color: #666;
+        margin: 0 0 4px 0;
+    }
+
+    .stat-number {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #333;
+        margin: 0;
+    }
+</style>
+{% endblock %}

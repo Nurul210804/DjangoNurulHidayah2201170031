@@ -1,0 +1,47 @@
+{% extends 'AppMahasiswa/base.html' %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <div class="form-card">
+                <div class="form-card-header bg-danger text-white">
+                    <h4 class="mb-0">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i>Konfirmasi Hapus
+                    </h4>
+                </div>
+
+                <div class="card-body p-4 text-center">
+                    <div class="mb-4">
+                        <i class="bi bi-trash text-danger" style="font-size: 4rem;"></i>
+                    </div>
+
+                    <h5 class="mb-3">Apakah Anda yakin ingin menghapus data dosen ini?</h5>
+
+                    <div class="alert alert-light border mb-4 text-start d-inline-block w-100">
+                        <div class="mb-1"><strong>Nama:</strong> {{ dosen.nama }}</div>
+                        <div class="mb-1"><strong>NIDN:</strong> {{ dosen.nidn }}</div>
+                        <div><strong>Email:</strong> {{ dosen.email }}</div>
+                    </div>
+
+                    <p class="text-muted small mb-4">
+                        Tindakan ini tidak dapat dibatalkan. Data yang dihapus akan hilang secara permanen.
+                    </p>
+
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="d-flex gap-2 justify-content-center">
+                            <a href="{% url 'daftar_dosen' %}" class="btn btn-secondary">
+                                <i class="bi bi-x-circle me-1"></i>Batal
+                            </a>
+                            <button type="submit" class="btn btn-danger">
+                                <i class="bi bi-trash-fill me-1"></i>Ya, Hapus Data
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

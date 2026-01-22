@@ -1,0 +1,80 @@
+{% extends 'AppMahasiswa/base.html' %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="data-table">
+        <div class="table-header">
+            <h2 class="table-title"><i class="bi bi-people-fill me-2"></i>Daftar Dosen</h2>
+            <a href="{% url 'tambah_dosen' %}" class="btn btn-primary-custom">
+                <i class="bi bi-plus-circle me-2"></i>Tambah Dosen
+            </a>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th style="width: 50px;">No</th>
+                        <th>Nama</th>
+                        <th>NIDN</th>
+                        <th>Email</th>
+                        <th>No HP</th>
+                        <th>Alamat</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for dosen in dosen_list %}
+                    <tr>
+                        <td class="text-center">{{ forloop.counter }}</td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <div class="user-avatar"
+                                    style="width: 35px; height: 35px; font-size: 0.9rem; margin-right: 10px;">
+                                    {{ dosen.nama|slice:":1"|upper }}
+                                </div>
+                                <a href="{% url 'detail_dosen' dosen.pk %}" class="text-decoration-none">
+                                    <strong>{{ dosen.nama }}</strong>
+                                </a>
+                            </div>
+                        </td>
+                        <td><span class="badge bg-primary">{{ dosen.nidn }}</span></td>
+                        <td><i class="bi bi-envelope me-1 text-muted"></i>{{ dosen.email }}</td>
+                        <td><i class="bi bi-telephone me-1 text-muted"></i>{{ dosen.no_hp }}</td>
+                        <td>{{ dosen.alamat|truncatewords:5 }}</td>
+                        <td>
+                            <a href="{% url 'edit_dosen' dosen.pk %}" class="btn btn-sm btn-warning text-white"
+                                style="border-radius: 8px;">
+                                <i class="bi bi-pencil-square me-1"></i>Edit
+                            </a>
+                            <a href="{% url 'hapus_dosen' dosen.pk %}" class="btn btn-sm btn-danger text-white ms-1"
+                                style="border-radius: 8px;">
+                                <i class="bi bi-trash-fill me-1"></i>Hapus
+                            </a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="7" class="text-center py-5">
+                            <i class="bi bi-inbox" style="font-size: 3rem; color: #ddd;"></i>
+                            <p class="text-muted mt-3">Belum ada data dosen</p>
+                            <a href="{% url 'tambah_dosen' %}" class="btn btn-primary-custom">
+                                <i class="bi bi-plus-circle me-2"></i>Tambah Dosen Pertama
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% if dosen_list %}
+        <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top">
+            <div class="text-muted">
+                Total: <strong>{{ dosen_list|length }}</strong> dosen
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

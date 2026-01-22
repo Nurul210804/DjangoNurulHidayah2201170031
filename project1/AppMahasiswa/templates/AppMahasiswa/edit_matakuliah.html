@@ -1,0 +1,95 @@
+{% extends 'AppMahasiswa/base.html' %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="form-card">
+                <div class="form-card-header">
+                    <h4 class="mb-0">
+                        <i class="bi bi-pencil-square me-2"></i>Edit Data Matakuliah
+                    </h4>
+                </div>
+
+                <form method="post">
+                    {% csrf_token %}
+
+                    <div class="row">
+                        <div class="col-md-8 mb-3">
+                            <label for="{{ form.nama_mk.id_for_label }}" class="form-label">
+                                <i class="bi bi-journal-text me-1"></i>Nama Mata Kuliah
+                            </label>
+                            {{ form.nama_mk }}
+                            {% for error in form.nama_mk.errors %}
+                            <div class="text-danger small mt-1">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="col-md-4 mb-3">
+                            <label for="{{ form.kode_mk.id_for_label }}" class="form-label">
+                                <i class="bi bi-upc me-1"></i>Kode MK
+                            </label>
+                            {{ form.kode_mk }}
+                            {% for error in form.kode_mk.errors %}
+                            <div class="text-danger small mt-1">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label for="{{ form.sks.id_for_label }}" class="form-label">
+                                <i class="bi bi-award me-1"></i>SKS
+                            </label>
+                            {{ form.sks }}
+                            {% for error in form.sks.errors %}
+                            <div class="text-danger small mt-1">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="col-md-4 mb-3">
+                            <label for="{{ form.semester.id_for_label }}" class="form-label">
+                                <i class="bi bi-calendar3 me-1"></i>Semester
+                            </label>
+                            {{ form.semester }}
+                            {% for error in form.semester.errors %}
+                            <div class="text-danger small mt-1">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="col-md-4 mb-3">
+                            <label for="{{ form.dosen_mk.id_for_label }}" class="form-label">
+                                <i class="bi bi-person-video3 me-1"></i>Dosen Pengampu
+                            </label>
+                            {{ form.dosen_mk }}
+                            {% for error in form.dosen_mk.errors %}
+                            <div class="text-danger small mt-1">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="{{ form.mhs_mk.id_for_label }}" class="form-label">
+                            <i class="bi bi-people me-1"></i>Mahasiswa
+                        </label>
+                        <small class="text-muted ms-2">(Tekan Ctrl untuk memilih lebih dari satu)</small>
+                        {{ form.mhs_mk }}
+                        {% for error in form.mhs_mk.errors %}
+                        <div class="text-danger small mt-1">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="d-flex gap-2 justify-content-end">
+                        <a href="{% url 'daftar_matakuliah' %}" class="btn btn-secondary">
+                            <i class="bi bi-x-circle me-1"></i>Batal
+                        </a>
+                        <button type="submit" class="btn btn-primary-custom">
+                            <i class="bi bi-check-circle me-1"></i>Simpan Perubahan
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

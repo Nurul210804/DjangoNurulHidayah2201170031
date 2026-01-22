@@ -9,3 +9,4 @@ class Mahasiswa(models.Model):
     jurusan = models.CharField(max_length=50, null=True, blank=True)  
     def __str__(self): 
         return f"{self.nama} ({self.npm})"
+

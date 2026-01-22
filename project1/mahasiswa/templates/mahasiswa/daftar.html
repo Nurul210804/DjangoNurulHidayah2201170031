@@ -1,0 +1,92 @@
+{% extends 'AppMahasiswa/base.html' %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="data-table">
+        <div class="table-header">
+            <h2 class="table-title">
+                <i class="bi bi-people-fill me-2"></i>Daftar Mahasiswa
+            </h2>
+            <a href="{% url 'mahasiswa:tambah_mahasiswa' %}" class="btn btn-primary-custom">
+                <i class="bi bi-plus-circle me-2"></i>Tambah Mahasiswa
+            </a>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th style="width: 50px;">No</th>
+                        <th>Nama</th>
+                        <th>NPM</th>
+                        <th>Email</th>
+                        <th>No HP</th>
+                        <th>Jurusan</th>
+                        <th style="width: 120px;">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for mhs in semua_mahasiswa %}
+                    <tr>
+                        <td class="text-center">{{ forloop.counter }}</td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <div class="user-avatar"
+                                    style="width: 35px; height: 35px; font-size: 0.9rem; margin-right: 10px;">
+                                    {{ mhs.nama|slice:":1"|upper }}
+                                </div>
+                                <strong>{{ mhs.nama }}</strong>
+                            </div>
+                        </td>
+                        <td><span class="badge bg-primary">{{ mhs.npm }}</span></td>
+                        <td>
+                            <i class="bi bi-envelope me-1 text-muted"></i>
+                            {{ mhs.email }}
+                        </td>
+                        <td>
+                            <i class="bi bi-telephone me-1 text-muted"></i>
+                            {{ mhs.no_hp }}
+                        </td>
+                        <td>{{ mhs.jurusan }}</td>
+                        <td>
+                            <div class="btn-group btn-group-sm" role="group">
+                                <a href="{% url 'mahasiswa:detail_mahasiswa' mhs.id %}" class="btn btn-outline-info"
+                                    title="Detail">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                                <a href="{% url 'mahasiswa:edit_mahasiswa' mhs.id %}" class="btn btn-outline-primary"
+                                    title="Edit">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                                <a href="{% url 'mahasiswa:delete_mahasiswa' mhs.id %}" class="btn btn-outline-danger"
+                                    onclick="return confirm('Yakin ingin menghapus {{ mhs.nama }}?')" title="Hapus">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="7" class="text-center py-5">
+                            <i class="bi bi-inbox" style="font-size: 3rem; color: #ddd;"></i>
+                            <p class="text-muted mt-3">Belum ada data mahasiswa</p>
+                            <a href="{% url 'mahasiswa:tambah_mahasiswa' %}" class="btn btn-primary-custom">
+                                <i class="bi bi-plus-circle me-2"></i>Tambah Mahasiswa Pertama
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% if semua_mahasiswa %}
+        <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top">
+            <div class="text-muted">
+                Total: <strong>{{ semua_mahasiswa|length }}</strong> mahasiswa
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -21,7 +21,7 @@ from AppMahasiswa import views
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('mahasiswa/', include('mahasiswa.urls')),
-    path('', views.index, name='index'),
+    path('', include('AppMahasiswa.urls')),
 ]
 
 

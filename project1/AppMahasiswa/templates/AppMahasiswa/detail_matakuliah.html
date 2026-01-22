@@ -1,0 +1,112 @@
+{% extends 'AppMahasiswa/base.html' %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-lg-5 mb-4">
+            <div class="form-card">
+                <div class="form-card-header">
+                    <h4 class="mb-0">
+                        <i class="bi bi-journal-text me-2"></i>Detail Matakuliah
+                    </h4>
+                </div>
+
+                <div class="text-center mb-4">
+                    <i class="bi bi-book" style="font-size: 5rem; color: #4ec9b0;"></i>
+                </div>
+
+                <div class="mb-3">
+                    <label class="text-muted small">Nama Mata Kuliah</label>
+                    <h5>{{ matakuliah.nama_mk }}</h5>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="text-muted small">Kode MK</label>
+                        <p class="mb-0"><span class="badge bg-success">{{ matakuliah.kode_mk }}</span></p>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="text-muted small">SKS</label>
+                        <p class="mb-0"><span class="badge bg-warning text-dark">{{ matakuliah.sks }} SKS</span></p>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="text-muted small">Semester</label>
+                    <p class="mb-0"><span class="badge bg-info">Semester {{ matakuliah.semester }}</span></p>
+                </div>
+
+                <div class="mb-3">
+                    <label class="text-muted small">Dosen Pengampu</label>
+                    <p class="mb-0">
+                        <a href="{% url 'detail_dosen' matakuliah.dosen_mk.pk %}" class="text-decoration-none">
+                            <i class="bi bi-person-video3 me-2 text-primary"></i>
+                            <strong>{{ matakuliah.dosen_mk.nama }}</strong>
+                        </a>
+                    </p>
+                </div>
+
+                <a href="{% url 'daftar_matakuliah' %}" class="btn btn-secondary w-100">
+                    <i class="bi bi-arrow-left me-1"></i>Kembali
+                </a>
+            </div>
+        </div>
+
+        <div class="col-lg-7">
+            <div class="data-table">
+                <div class="table-header">
+                    <h5 class="table-title">
+                        <i class="bi bi-people-fill me-2"></i>Mahasiswa yang Mengambil
+                    </h5>
+                    <span class="badge bg-primary rounded-pill">{{ matakuliah.mhs_mk.count }} Mahasiswa</span>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Nama</th>
+                                <th>NPM</th>
+                                <th>Jurusan</th>
+                                <th>Email</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for mhs in matakuliah.mhs_mk.all %}
+                            <tr>
+                                <td>{{ forloop.counter }}</td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <div class="user-avatar"
+                                            style="width: 30px; height: 30px; font-size: 0.8rem; margin-right: 10px;">
+                                            {{ mhs.nama|slice:":1"|upper }}
+                                        </div>
+                                        <a href="{% url 'detail_mahasiswa' mhs.pk %}" class="text-decoration-none">
+                                            <strong>{{ mhs.nama }}</strong>
+                                        </a>
+                                    </div>
+                                </td>
+                                <td><span class="badge bg-primary">{{ mhs.npm }}</span></td>
+                                <td>{{ mhs.jurusan }}</td>
+                                <td>
+                                    <i class="bi bi-envelope me-1 text-muted"></i>
+                                    <small>{{ mhs.email }}</small>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="5" class="text-center text-muted py-4">
+                                    <i class="bi bi-inbox fs-1 d-block mb-2"></i>
+                                    Belum ada mahasiswa yang mengambil mata kuliah ini
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
